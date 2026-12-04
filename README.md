@@ -16,7 +16,7 @@ To run with debug logs enabled: `RUST_LOG=debug cargo run`.
 
 To run all the tests against included test input files: `RUST_LOG=debug cargo test -- --no-capture`.
 
-To run the tests for a specific day and/or part: `RUST_LOG=debug cargo test day01::test::test_part1 -- --no-capture`.
+To run the tests for a specific day and/or part: `RUST_LOG=debug cargo test day01::tests::test_part1 -- --no-capture`.
 
 ## Benchmarks
 
@@ -33,6 +33,7 @@ Timings are given as: [lower-bound **best-estimate** upper-bound]
 | Day | Part 1                          | Part 2                          |
 | --- | ------------------------------- | ------------------------------- |
 | 01  | [46.907 µs 47.061 µs 47.216 µs] | [47.281 µs 47.546 µs 47.821 µs] |
+| 02  | [3.1040 µs 3.1263 µs 3.1505 µs] | [6.7781 µs 6.8259 µs 6.8748 µs] |
 
 ## Profiling
 

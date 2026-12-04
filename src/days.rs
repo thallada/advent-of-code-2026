@@ -6,6 +6,7 @@ macro_rules! all_days {
     ($macro_name:path) => {
         $macro_name! {
             1 => day01,
+            2 => day02,
         }
     };
 }
