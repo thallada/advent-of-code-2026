@@ -48,11 +48,11 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        assert_eq!(part1(TEST_INPUT1).unwrap(), 186276);
+        assert_eq!(part1(TEST_INPUT1).unwrap(), 186_276);
     }
 
     #[test]
     fn test_part2() {
-        assert_eq!(part2(TEST_INPUT1).unwrap(), 193050);
+        assert_eq!(part2(TEST_INPUT1).unwrap(), 193_050);
     }
 }

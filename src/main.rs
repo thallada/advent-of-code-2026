@@ -1,6 +1,7 @@
 mod days;
 mod runner;
 
+#[allow(clippy::wildcard_imports)]
 use aoc::*;
 use clap::Parser;
 use color_eyre::Result;

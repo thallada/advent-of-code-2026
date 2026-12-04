@@ -34,7 +34,7 @@ where
     T2: std::fmt::Display,
 {
     info!("Day {}", day);
-    let day_name = format!("{:02}", day);
+    let day_name = format!("{day:02}");
     let _span = tracing::info_span!("day", day = %day_name).entered();
 
     if part.is_none() || part == Some(1) {
@@ -47,10 +47,11 @@ where
         info!("Part 2: {}", result);
     }
 
-    if let Some(p) = part {
-        if p != 1 && p != 2 {
-            color_eyre::eyre::bail!("Part {} is invalid. Must be 1 or 2.", p);
-        }
+    if let Some(p) = part
+        && p != 1
+        && p != 2
+    {
+        color_eyre::eyre::bail!("Part {} is invalid. Must be 1 or 2.", p);
     }
 
     Ok(())

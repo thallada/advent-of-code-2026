@@ -26,12 +26,12 @@ impl TryFrom<char> for Color {
 
     fn try_from(c: char) -> Result<Self> {
         match c {
-            'r' => Ok(Color::R),
-            'o' => Ok(Color::O),
-            'y' => Ok(Color::Y),
-            'g' => Ok(Color::G),
-            'b' => Ok(Color::B),
-            'v' => Ok(Color::V),
+            'r' => Ok(Self::R),
+            'o' => Ok(Self::O),
+            'y' => Ok(Self::Y),
+            'g' => Ok(Self::G),
+            'b' => Ok(Self::B),
+            'v' => Ok(Self::V),
             _ => Err(color_eyre::eyre::eyre!("Invalid color: {c}")),
         }
     }
@@ -46,25 +46,25 @@ impl FromStr for Program {
             .chars()
             .map(Color::try_from)
             .collect::<Result<Vec<_>>>()?;
-        Ok(Program { sequence })
+        Ok(Self { sequence })
     }
 }
 
 impl Program {
-    pub fn count_moves(self, start: Color) -> Result<i32> {
+    pub fn count_moves(self, start: Color) -> i32 {
         let mut cur = start as u8;
         let mut moves: i32 = 0;
-        for color in self.sequence.into_iter() {
+        for color in self.sequence {
             let color = color as u8;
-            let mut m = (color as i8 - cur as i8).rem_euclid(6);
+            let mut m = (color.cast_signed() - cur.cast_signed()).rem_euclid(6);
             if m == 0 {
                 m = 6;
             }
-            moves += m as i32;
+            moves += i32::from(m);
             cur = color;
             debug!(color, m, moves);
         }
-        Ok(moves)
+        moves
     }
 }
 
@@ -77,7 +77,7 @@ pub fn part1(input: &str) -> Result<i32> {
         .ok_or_else(|| color_eyre::eyre::eyre!("Input is empty"))?
         .parse::<Program>()?;
 
-    program.count_moves(Color::R)
+    Ok(program.count_moves(Color::R))
 }
 
 #[instrument(skip(input))]
@@ -96,7 +96,7 @@ pub fn part2(input: &str) -> Result<i32> {
         }
     });
 
-    program.count_moves(Color::R)
+    Ok(program.count_moves(Color::R))
 }
 
 #[cfg(test)]
